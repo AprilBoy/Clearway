@@ -1,0 +1,21 @@
+<div
+  class="page-container"
+  [class.adding-annotation]="isAddingAnnotation"
+  (click)="onPageClick($event)"
+  [style.transform]="'scale(' + zoomLevel + ')'"
+  [style.transform-origin]="'top left'"
+>
+  <img
+    [src]="page.imageUrl"
+    [alt]="'Page ' + page.number"
+    class="page-image"
+  />
+  @for (annotation of getAnnotationsForPage(); track annotation.id) {
+    <app-annotation
+      [annotation]="annotation"
+      [isSelected]="isAnnotationSelected(annotation)"
+      (mouseDown)="onAnnotationMouseDown($event, annotation)"
+      (delete)="onAnnotationDelete($event)"
+    ></app-annotation>
+  }
+</div>

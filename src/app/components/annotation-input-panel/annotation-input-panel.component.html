@@ -1,0 +1,15 @@
+<div class="annotation-input-panel">
+  <div class="annotation-input-field">
+    <label for="annotation-input">Текст аннотации</label>
+    <input
+      id="annotation-input"
+      type="text"
+      [(ngModel)]="newAnnotationText"
+      (ngModelChange)="onTextChange()"
+      placeholder="Введите текст аннотации, затем кликните на странице"
+      (keyup.escape)="onEscapeKey()"
+      #annotationInput
+    />
+  </div>
+  <button class="btn btn-cancel" (click)="onCancel()">Отмена</button>
+</div>

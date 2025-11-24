@@ -1,0 +1,77 @@
+@import '../../_variables';
+
+.annotation {
+  position: absolute;
+  cursor: grab;
+  z-index: 5;
+  user-select: none;
+}
+
+.annotation:active {
+  cursor: grabbing;
+}
+
+.annotation.selected {
+  z-index: 6;
+}
+
+.annotation-content {
+  background-color: $color-annotation-bg;
+  border: 0.125rem solid $color-annotation-border;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  padding-top: 1.75rem;
+  position: relative;
+  box-shadow: 0 0.125rem 0.25rem $color-shadow-annotation;
+  min-width: 6.25rem;
+  max-width: 18.75rem;
+}
+
+.annotation.selected .annotation-content {
+  border-color: $color-annotation-border;
+  box-shadow: 0 0.125rem 0.5rem $color-shadow-annotation-selected;
+}
+
+.annotation-text {
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  font-size: 0.9rem;
+  color: $color-annotation-text;
+  display: block;
+}
+
+.annotation-delete {
+  position: absolute;
+    top: -1.2rem;
+    right: -1.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  padding: 0;
+  background-color: $color-bg-transparent;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.annotation-delete .icon {
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: $color-annotation-delete;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.annotation-delete:hover .icon {
+  transform: scale(1.2);
+}
+

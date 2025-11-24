@@ -1,0 +1,43 @@
+<div class="document-viewer-container">
+  <app-document-toolbar
+    [documentName]="document?.name || null"
+    [zoomLevel]="zoomLevel"
+    [isAddingAnnotation]="isAddingAnnotation"
+    [isScrolled]="isScrolled"
+    (addAnnotation)="onStartAddingAnnotation()"
+    (zoomIn)="onZoomIn()"
+    (zoomOut)="onZoomOut()"
+    (save)="onSave()"
+  ></app-document-toolbar>
+
+  @if (isAddingAnnotation) {
+  <app-annotation-input-panel
+    (cancel)="onCancelAddingAnnotation()"
+    (textChange)="onAnnotationTextChange($event)"
+  ></app-annotation-input-panel>
+  }
+
+  <div class="document-container" #documentContainer>
+    @if (document) {
+    <div class="pages-wrapper">
+      @for (page of getFilteredPages(); track page.number) {
+      <app-page-viewer
+        [page]="page"
+        [annotations]="annotations"
+        [zoomLevel]="zoomLevel"
+        [isAddingAnnotation]="isAddingAnnotation"
+        [selectedAnnotation]="selectedAnnotation"
+        (pageClick)="onPageClick($event)"
+        (annotationMouseDown)="onAnnotationMouseDown($event)"
+        (annotationDelete)="onAnnotationDelete($event)"
+      ></app-page-viewer>
+      }
+    </div>
+    } @else {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Загрузка документа...</p>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,128 @@
+@import '../../_variables';
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 4rem;
+  background-color: $color-secondary-bg;
+  color: $color-text-primary;
+  box-shadow: 0 0.125rem 0.25rem $color-shadow-dark;
+  z-index: 10;
+  transition: box-shadow 0.3s ease;
+}
+
+.toolbar.scrolled {
+  box-shadow: 0 0.25rem 0.75rem $color-shadow-darker;
+}
+
+.toolbar-left {
+  flex: 1;
+}
+
+.toolbar-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+  color: $color-text-primary;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  min-width: auto;
+  padding: 0.625rem 1.25rem;
+  height: 2.5rem;
+  line-height: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background-color: $color-button-primary;
+  color: $color-text-primary;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: $color-button-primary-hover;
+}
+
+.btn-primary:disabled {
+  background-color: $color-button-primary-hover;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background-color: $color-button-accent;
+  color: $color-text-primary;
+}
+
+.btn-accent:hover {
+  background-color: $color-button-accent-hover;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: $color-bg-overlay-light;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem $color-shadow-medium;
+}
+
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-transparent;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: $color-text-primary;
+  padding: 0;
+}
+
+.btn-icon:hover:not(:disabled) {
+  background-color: $color-bg-overlay-light;
+}
+
+.btn-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon .icon {
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-level {
+  min-width: 3.125rem;
+  text-align: center;
+  font-weight: 500;
+  color: $color-text-primary;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+}
+

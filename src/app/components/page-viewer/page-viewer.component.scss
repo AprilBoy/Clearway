@@ -1,0 +1,21 @@
+@import '../../_variables';
+
+.page-container {
+  position: relative;
+  background-color: $color-bg-white;
+  box-shadow: 0 0.125rem 0.5rem $color-shadow-light;
+  margin-bottom: 1rem;
+  cursor: crosshair;
+  display: inline-block;
+}
+
+.page-container:not(.adding-annotation) {
+  cursor: default;
+}
+
+.page-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+

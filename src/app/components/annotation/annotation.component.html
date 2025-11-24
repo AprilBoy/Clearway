@@ -1,0 +1,20 @@
+<div
+  class="annotation"
+  [attr.data-annotation-id]="annotation.id"
+  [style.left.px]="annotation.x"
+  [style.top.px]="annotation.y"
+  (mousedown)="onMouseDown($event)"
+  [class.selected]="isSelected"
+>
+  <div class="annotation-content">
+    <span class="annotation-text">{{ annotation.text }}</span>
+    <button
+      class="annotation-delete btn-icon"
+      (click)="onDelete($event)"
+      title="Удалить"
+      aria-label="Удалить аннотацию"
+    >
+      <span class="icon">×</span>
+    </button>
+  </div>
+</div>
